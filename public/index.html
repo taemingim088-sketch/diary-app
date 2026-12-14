@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나의 일기장</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#e9eef2; --paper:#fbfdff; --ink:#1f2c3d; --line:#c5d2de; --accent:#2f5d8a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Gowun Batang',serif; line-height:1.7; }
+  main { max-width:640px; margin:auto; padding:32px 16px; }
+  form, article { background:var(--paper); border:1px solid var(--line); padding:20px; margin-bottom:16px; }
+  input, textarea { width:100%; font:inherit; color:inherit; border:0; border-bottom:1px solid var(--line); background:transparent; padding:8px 0; }
+  textarea { min-height:168px; background:repeating-linear-gradient(transparent 0 27px,var(--line) 27px 28px); line-height:28px; border:0; background-attachment:local; }
+  button { font:inherit; padding:6px 16px; margin:8px 6px 0 0; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  button.sub { background:transparent; color:var(--accent); }
+  h2 { font-size:1.15rem; margin:0; } time { color:var(--accent); font-size:.9rem; }
+  p.body { white-space:pre-wrap; overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <h1>나의 일기장</h1>
+  <form id="form">
+    <input type="date" id="date" required aria-label="날짜">
+    <input id="title" placeholder="제목" required aria-label="제목">
+    <textarea id="content" placeholder="오늘 있었던 일" required aria-label="내용"></textarea>
+    <button id="save">저장하기</button>
+    <button type="button" class="sub" id="cancel" hidden>수정 취소</button>
+  </form>
+  <p id="status" role="status"></p>
+  <section id="list"></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
